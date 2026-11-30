@@ -115,6 +115,8 @@ Taille de position et seuils de sortie viennent de règles fixes, lisibles et te
 
 Service autonome qui surveille communiqués et dépôts réglementaires en quasi temps réel. Il les trie par règles explicables, sans LLM, et n'envoie que les alertes utiles sur Telegram, avec un plafond quotidien. Sobre par construction, il tourne sur un micro-serveur.
 
+👉 [Voir la présentation de Sentinelle](https://github.com/actia-mickael/sentinelle-alertes-boursieres)
+
 ## Comment ça marche
 
 ```mermaid
