@@ -2,16 +2,17 @@
 
 # 📈 TradeAct
 
-### Aide à la décision boursière : les statistiques proposent, les agents débattent, le risque tranche.
+## Un signal ne vaut que s'il a été vérifié après coup.
 
-Projet personnel de recherche et développement · **ACT-IA**
+Des modèles proposent, des agents débattent, des règles fixes protègent.<br>
+Et un journal dit la vérité sur chaque signal, sans complaisance.
+
+**Projet personnel de recherche et développement** · Utilisé au quotidien · Conçu par **ACT-IA**
 
 </div>
 
-> **Ceci est une présentation.** Le code source reste privé. TradeAct est un outil personnel : ce n'est ni un service, ni un conseil en investissement.
-
 <p align="center"><img src="captures/apercu.png" alt="Écran de décision" width="100%"></p>
-<p align="center"><sub>L'écran de décision : une carte par valeur, avec concordance des signaux, score d'opportunité, potentiel et seuil de sortie suggéré.</sub></p>
+<p align="center"><sub>L'écran de décision : une carte par valeur. TradeAct est un outil personnel : ce n'est ni un service, ni un conseil en investissement. Le code source reste privé.</sub></p>
 
 ---
 
@@ -21,20 +22,105 @@ La bourse est le terrain d'essai le plus exigeant qui soit pour un système d'ai
 
 C'est donc mon laboratoire. J'y éprouve, sur des données réelles, les méthodes que je mets ensuite au service de mes clients : apprentissage automatique rigoureux, agents LLM encadrés, mesure honnête des résultats.
 
-## Ce que fait l'outil
+## Le principe
 
-- 🔢 **Une lecture statistique.** Quatre modèles spécialisés (prix, forme des bougies, fondamentaux) sont combinés par un modèle arbitre.
-- 🗣️ **Un débat contradictoire.** Un agent défend la hausse, un autre la baisse, un juge tranche. Chaque argument doit citer sa source.
-- 🔀 **Une fusion des deux lectures.** L'outil signale quand chiffres et récit convergent, et surtout quand ils divergent.
-- 🛡️ **Une gestion du risque sans IA.** Taille de position et seuils de sortie sont calculés par des règles fixes, lisibles et testées.
-- 📓 **Un journal à boucle fermée.** Chaque signal est réévalué après coup : l'outil sait dire quand il s'est trompé.
-- 🧭 **Des groupes de titres qui bougent ensemble**, pour repérer les concentrations cachées d'un portefeuille.
+**Un faux signal coûte plus cher qu'un signal manqué. Toute l'architecture découle de cette phrase.**
+
+<table>
+<tr>
+<td width="33%" valign="top" align="center">
+
+### 🔍 Sourcé
+
+Aucune affirmation sans source. Quand les sources sont minces, l'outil répond « information insuffisante ».<br>**Jamais d'hypothèse plausible.**
+
+</td>
+<td width="33%" valign="top" align="center">
+
+### 🧪 Mesuré
+
+Chaque signal est figé à sa création, puis confronté à ce que le prix a réellement fait.<br>**Le journal ne s'efface pas.**
+
+</td>
+<td width="33%" valign="top" align="center">
+
+### 🛡️ Protégé
+
+Taille de position et seuils de sortie viennent de règles fixes, lisibles et testées.<br>**Le risque n'est pas confié à un LLM.**
+
+</td>
+</tr>
+</table>
+
+## Le parcours d'un signal
+
+| | Étape | Ce qui se passe |
+|:---:|---|---|
+| 1 | **Les données arrivent** | Cours, volumes et fondamentaux passent un contrôle qualité. Les fondamentaux sont pris tels qu'ils étaient connus le jour même, jamais corrigés après coup. |
+| 2 | **Les modèles lisent** | Quatre modèles spécialisés (prix, forme des bougies, fondamentaux) sont combinés par un modèle arbitre, sur trois horizons : un jour, une semaine, un mois. |
+| 3 | **Les agents débattent** | Un agent défend la hausse, un autre la baisse, un juge tranche. Les sources sont hiérarchisées : documents officiels d'abord, réseaux sociaux jamais moteurs. |
+| 4 | **Les lectures fusionnent** | L'outil signale quand chiffres et récit convergent, et surtout quand ils divergent. Un score d'opportunité résume l'ensemble. |
+| 5 | **Le risque cadre** | Seuil de sortie suggéré, distance au cours, perte maximale : calculés par des règles, pas par une opinion. |
+| 6 | **Le journal vérifie** | Une fois l'horizon écoulé, le signal est comparé à la réalité. La mesure alimente les statistiques de l'outil. |
+
+## À l'écran
+
+<table>
+<tr>
+<td width="36%" valign="top">
+<img src="captures/carte.png" alt="La carte d'une valeur" width="100%">
+</td>
+<td width="64%" valign="top">
+
+**Une carte par valeur, tout se lit d'un coup d'œil.**
+
+- **Concordance** : les lectures statistique et narrative vont-elles dans le même sens ?
+- **Santé du secteur** : la valeur est replacée dans son secteur et dans son groupe de titres qui bougent ensemble.
+- **Score d'opportunité** : la synthèse, avec le détail par horizon.
+- **Potentiel** : l'écart entre le cours et la cible des analystes.
+- **Investisseurs** : combien d'investisseurs suivis détiennent la valeur, et dans quel sens ils bougent.
+- **Débat** : le dernier verdict, sa date, et un bouton pour le relancer.
+- **Sortie** : le seuil suggéré, la distance et la perte maximale acceptée.
+
+**L'outil affiche ses propres limites.** Sur cette carte, il écrit lui-même « pas de signal directionnel » et « score non validé dans ce régime ». Un outil qui sait dire qu'il ne sait pas vaut mieux qu'un outil toujours sûr de lui.
+
+</td>
+</tr>
+</table>
+
+## L'honnêteté comme principe d'architecture
+
+> *Le plus difficile n'est pas de produire un signal. C'est de s'interdire de se raconter des histoires.*
+
+- **Aucune fuite de données.** Les modèles sont évalués en avançant dans le temps, avec une période tampon et un jeu de contrôle gelé.
+- **La quarantaine.** Sous un seuil de confiance, un signal n'est pas diffusé : il attend une revue manuelle, et expire s'il n'est pas traité.
+- **Pas de conclusion sur du bruit.** Tant que le nombre de signaux mesurés est insuffisant, la statistique s'affiche « non significative », avec son intervalle de confiance.
+- **Un registre des essais.** Chaque expérience reçoit un numéro définitif et n'est jamais réécrite. Plus d'un millier d'essais y sont consignés, réussis ou non.
+- **Pas d'argent sur une intuition.** Aucune règle n'est engagée avant d'avoir fait ses preuves sur des séances qu'elle n'avait jamais vues.
+
+## Ce qu'un LLM seul ne fait pas
+
+| | Un LLM interrogé sur une valeur | TradeAct |
+|---|---|---|
+| **Les chiffres** | Récités de mémoire | Tirés des données de marché ou d'une source officielle |
+| **Les sources** | Rarement citées | Obligatoires, hiérarchisées |
+| **Le doute** | Masqué par l'aplomb | Affiché sur la carte |
+| **Le risque** | Laissé à l'appréciation | Règles fixes, testées |
+| **La vérité** | Jamais mesurée | Journal à boucle fermée |
+| **Le coût** | À chaque question | Budget calculé : quelques centimes par analyse |
+
+## Sentinelle, le service compagnon
+
+*L'annonce qui compte, sur le téléphone en quelques instants.*
+
+Service autonome qui surveille communiqués et dépôts réglementaires en quasi temps réel. Il les trie par règles explicables, sans LLM, et n'envoie que les alertes utiles sur Telegram, avec un plafond quotidien. Sobre par construction, il tourne sur un micro-serveur.
 
 ## Comment ça marche
 
 ```mermaid
 flowchart TD
-    A["Cours, volumes et fondamentaux"] --> B["Quatre modèles spécialisés"]
+    A["Cours, volumes et fondamentaux"] --> Q["Contrôle qualité des données"]
+    Q --> B["Quatre modèles spécialisés"]
     B --> C["Modèle arbitre"]
     N["Actualités et publications"] --> D["Débat : haussier contre baissier"]
     D --> J["Juge"]
@@ -46,23 +132,6 @@ flowchart TD
     O --> L["Journal : le signal était-il juste ?"]
     L -.-> B
 ```
-
-## Ce qui fait la différence
-
-| | |
-|---|---|
-| **Aucune fuite de données** | Les modèles sont évalués en avançant dans le temps, avec une période tampon et un jeu de contrôle gelé. |
-| **Des données à leur date** | Les fondamentaux sont utilisés tels qu'ils étaient connus le jour même, jamais corrigés après coup. |
-| **Des agents tenus en laisse** | Sans source citée, l'argument est rejeté. Le débat ne s'engage que si le cas le mérite. |
-| **Le risque n'est pas confié à un LLM** | Les règles de protection sont déterministes. |
-| **Des résultats mesurés** | Chaque signal est suivi avec son intervalle de confiance, pas avec une impression. |
-| **Un contrôle qualité à l'entrée** | Les données de marché douteuses sont détectées et signalées dès leur arrivée. |
-
-## Sentinelle, le service compagnon
-
-*L'annonce qui compte, sur le téléphone en quelques instants.*
-
-Service autonome qui surveille communiqués et dépôts réglementaires en quasi temps réel. Il les trie par règles explicables, sans LLM, et n'envoie que les alertes utiles sur Telegram, avec un plafond quotidien. Sobre par construction, il tourne sur un micro-serveur.
 
 ## Sous le capot
 
