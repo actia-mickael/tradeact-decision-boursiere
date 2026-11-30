@@ -10,6 +10,9 @@ Projet personnel de recherche et développement · **ACT-IA**
 
 > **Ceci est une présentation.** Le code source reste privé. TradeAct est un outil personnel : ce n'est ni un service, ni un conseil en investissement.
 
+<p align="center"><img src="captures/apercu.png" alt="Écran de décision" width="100%"></p>
+<p align="center"><sub>L'écran de décision : une carte par valeur, avec concordance des signaux, score d'opportunité, potentiel et seuil de sortie suggéré.</sub></p>
+
 ---
 
 ## Pourquoi ce projet
